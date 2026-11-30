@@ -67,6 +67,8 @@ memory: {
 
 这是纯静态网站，无需构建。根目录的 `.nojekyll` 让 Pages 直接发布静态文件。之后将修改提交并推送到 `main`，GitHub Pages 会自动更新；部署进度可在仓库 **Actions** 的 **pages build and deployment** 中查看。
 
+`index.html` 中的 CSS、JS 链接带内容版本号，避免发布后继续使用旧缓存。修改这些文件时同步更新对应的 `?v=`（文件 SHA-256 的前 12 位，可用 `shasum -a 256 styles.css data.js app.js` 查看）。
+
 ## 内容说明
 
 - 感知硬件展示使用 PSG-Nav 项目提供的清晰小车照片，当前方案采用用户提供的 multi-fastlio 与 LiDAR 修正深度配置。Perception 详情页聚焦输入输出与硬件，已移除论文区域。
