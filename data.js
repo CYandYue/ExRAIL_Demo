@@ -10,6 +10,7 @@ window.EXRAIL = {
     system: { video: null, poster: './assets/scene.svg' },
     perception: { video: './material/perception.mp4', poster: './assets/platform/perception-poster.jpg' },
     memory: { video: null, poster: './assets/memory.svg' },
+    memoryOverview: { module: 'memory', video: './material/porter.mp4', poster: './assets/memory/porter-poster.jpg' },
     navigation: { video: './material/navigation/real-chair.mp4', poster: './assets/navigation/real-chair.jpg' },
     perceptionDetail: { video: null, poster: './assets/perception.svg' },
     memoryDetail: { video: null, poster: './assets/memory.svg' },
@@ -94,7 +95,7 @@ window.EXRAIL = {
       ]
     },
     memory: {
-      number: '02', name: 'Memory', chineseName: '记忆', lead: 'yue', tags: ['3D scene graphs', 'On-demand activation', 'Edge–cloud'],
+      number: '02', name: 'Memory', chineseName: '记忆', lead: 'yue', overviewMedia: 'memoryOverview', tags: ['3D scene graphs', 'On-demand activation', 'Edge–cloud'],
       tagline: { en: 'Remember what matters. Retrieve when needed.', zh: '记住所需，按需唤醒。' },
       summary: { en: 'Build, refine, and retain structured scene knowledge around changing robotic tasks.', zh: '围绕不断变化的机器人任务，按需构建、修正与持久保存结构化场景知识。' },
       description: { en: 'This module brings together three complementary research directions: JITOMA activates task-relevant semantics, RAG-3DSG improves scene graph reliability, and PORTER manages persistent memory across edge and cloud. Together, they describe our approach to useful, reliable, and sustainable scene memory.', zh: '这一模块汇集三个互补的研究方向：JITOMA 按任务激活相关语义，RAG-3DSG 提升场景图的语义可靠性，PORTER 管理端云之间的持久记忆，分别对应场景记忆的按需使用、可靠修正与持续保存。' },

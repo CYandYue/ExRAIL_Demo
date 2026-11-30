@@ -40,9 +40,9 @@ memory: {
 }
 ```
 
-`system`、`perception`、`memory`、`navigation` 对应首页视频；`perceptionDetail`、`memoryDetail`、`navigationDetail` 对应详情页的补充视频。
+`system` 对应整体系统视频；`perception`、`memory`、`navigation` 默认供首页及对应详情页的主演示共用。模块的 `overviewMedia` 可指定独立的首页媒体条目；`perceptionDetail`、`memoryDetail`、`navigationDetail` 对应详情页的补充视频。
 
-目前 `perception` 接入平台感知录像，`navigation` 接入 PSG-Nav 真实场景录像。Navigation 的补充演示包含真实场景、EEC 纠错与开放词汇三组，共九段录像，全部下载到本地。其他视频设置为 `null` 时显示概念示意与待更新标记，不会产生空播放器。
+目前 `perception` 接入平台感知录像，`navigation` 接入 PSG-Nav 真实场景录像。首页 Memory 使用独立的 `memoryOverview` 条目，播放用户提供的 PORTER 录像（`material/porter.mp4`）；原始 `porter.mov` 保留本地，Git 只收录网页使用的 MP4 与封面。Navigation 的补充演示包含真实场景、EEC 纠错与开放词汇三组，共九段录像，全部下载到本地。其他视频设置为 `null` 时显示概念示意与待更新标记，不会产生空播放器。
 
 首页和各模块详情页的主演示会静音、循环、行内自动播放，可以暂停；点击视频会在弹窗中接续当前播放位置，关闭后恢复此前正在播放的预览。视频集中的录像点击播放。
 

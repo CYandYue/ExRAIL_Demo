@@ -59,7 +59,7 @@
   }
   function moduleCard(id) {
     const m = D.modules[id];
-    return `<article class="module-card module-${id}"><h3><a class="stretched-link" href="#/${id}">${m.name}<span>${arrow}</span></a></h3><p>${t(m.summary)}</p>${visual(id, { autoplay: true })}</article>`;
+    return `<article class="module-card module-${id}"><h3><a class="stretched-link" href="#/${id}">${m.name}<span>${arrow}</span></a></h3><p>${t(m.summary)}</p>${visual(m.overviewMedia ?? id, { autoplay: true })}</article>`;
   }
   function systemHub() {
     return `<div class="system-hub${D.media.system.video ? ' has-video' : ''}">${D.media.system.video ? `<h3>ExRAIL System</h3>${visual('system', { autoplay: true })}` : `<div class="hub-orbit">${mark}</div><h3>ExRAIL System</h3><button class="hub-demo" type="button" data-media="system">${copy('Video coming soon', '演示视频待更新')}</button>`}</div>`;

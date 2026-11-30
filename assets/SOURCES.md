@@ -14,6 +14,7 @@
 | `platform/robot-platform.jpg` | [PSG-Nav 平台原图](https://psg-nav.github.io/images/robot_platform.png)，等比例缩小并转为 JPEG，现用于 Perception 硬件展示 |
 | `platform/realworld.jpg` | 同上，论文真实机器人部署插图完整渲染 |
 | `platform/perception-poster.jpg` | 用户提供的 `material/perception.mp4` 第 3 秒画面 |
+| `memory/porter-poster.jpg` | 用户提供的 `material/porter.mov` 第 2 秒画面 |
 | `navigation/*.jpg` | 以下 PSG-Nav 演示录像约 65% 播放进度的画面，展示已积累的场景图与导航状态 |
 | `scene.svg`、`memory.svg`、`navigation.svg`、`perception.svg` | 本站绘制的概念示意图，不代表真实实验观测 |
 | `favicon.svg` | 本站绘制的展示标记 |
@@ -27,6 +28,8 @@
 - [PSG-Nav · 2606.01313](https://arxiv.org/abs/2606.01313)
 
 感知模块中 multi-fastlio 及 LiDAR 修正深度的当前配置来自用户提供的信息。论文中的实验部署细节与当前方案按各自来源表述。
+
+首页 Memory 录像由用户于 2026-11-30 提供的 `material/porter.mov` 转为 `material/porter.mp4`：H.264、1920 像素宽、30 fps、网页渐进式加载（fast start）。原始 MOV 保留本地。
 
 PSG-Nav 演示录像下载自 [PSG-Nav 项目主页](https://psg-nav.github.io/)，本地保存于 `material/navigation/`，保留原始文件名：
 
