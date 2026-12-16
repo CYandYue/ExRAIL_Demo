@@ -46,7 +46,7 @@ memory: {
 
 首页和各模块详情页的主演示会静音、循环、行内自动播放，可以暂停；点击视频会在弹窗中接续当前播放位置，关闭后恢复此前正在播放的预览。视频集中的录像点击播放。
 
-Action Control 总览卡片使用 `material/control.mp4`，位于 Navigation 右侧；`modules.control.overviewOnly` 使 `#/control` 只保留标题与返回入口，等待后续补充详情。
+Action Control 总览卡片使用 `material/control.mp4`。四个等大的模块卡片围绕居中的 System 对称分布：Perception 左上、Memory 右上、Navigation 左下、Action Control 右下。`modules.control.overviewOnly` 使 `#/control` 只保留标题与返回入口，等待后续补充详情。
 
 ### 页面与样式
 

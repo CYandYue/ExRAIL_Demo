@@ -83,20 +83,12 @@
       svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
       const paths = modules.map(module => {
         const rect = module.getBoundingClientRect();
-        if (rect.top >= center.bottom) {
-          const startX = rect.x + rect.width / 2 - bounds.x;
-          const startY = rect.top - bounds.y;
-          const offset = Math.sign(startX - (center.x + center.width / 2 - bounds.x)) * center.width * .3;
-          const endX = center.x + center.width / 2 - bounds.x + offset;
-          const endY = center.bottom - bounds.y;
-          const bendY = (startY + endY) / 2;
-          return `M${startX} ${startY} C${startX} ${bendY} ${endX} ${bendY} ${endX} ${endY}`;
-        }
         const onLeft = rect.x + rect.width / 2 < center.x + center.width / 2;
         const startX = (onLeft ? rect.right : rect.left) - bounds.x;
         const startY = rect.y + rect.height / 2 - bounds.y;
         const endX = (onLeft ? center.left : center.right) - bounds.x;
-        const endY = center.y + center.height / 2 - bounds.y;
+        const centerY = center.y + center.height / 2 - bounds.y;
+        const endY = centerY + Math.sign(startY - centerY) * center.height * .22;
         const bendX = (startX + endX) / 2;
         return `M${startX} ${startY} C${bendX} ${startY} ${bendX} ${endY} ${endX} ${endY}`;
       });

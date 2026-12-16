@@ -3,8 +3,8 @@
 Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
 
 - Preserve the light background, orange accent, generous spacing, and connected module layout.
-- Preserve the overview composition: Perception at upper left, Memory at upper right, System slightly lower between them, and Navigation directly below System. Do not flatten the three upper cards into a centered row.
-- Place Action Control to the right of Navigation. Its detail page is intentionally empty for now.
+- Arrange the four overview modules evenly around a centered System: Perception upper left, Memory upper right, Navigation lower left, and Action Control lower right. Keep the four cards equal in size, with symmetric connections toward System; stack them on phones.
+- The Action Control detail page is intentionally empty for now.
 - Keep the hardware photo at its natural aspect ratio and vertically centered beside the sensor list; its frame must not stretch into an empty panel.
 - Judge labels by their purpose. Keep object names, robot/path labels, axes, legends, and other annotations that help explain a figure; make them readable. Avoid blanket removal of small text.
 - Omit decorative microcopy, fake coordinate readouts, serial numbers, redundant section labels, and instructions that repeat what links or layout already communicate.
