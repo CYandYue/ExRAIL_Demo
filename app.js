@@ -20,7 +20,7 @@
   };
   const icon = id => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${icons[id]}</svg>`;
   const moduleName = id => language === 'zh' ? `${D.modules[id].chineseName}` : D.modules[id].name;
-  const url = paper => `https://arxiv.org/abs/${paper.arxiv}`;
+  const url = paper => paper.url ?? `https://arxiv.org/abs/${paper.arxiv}`;
   const extLink = (href, label, cls = '') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}${external}</a>`;
   const person = id => D.people[id];
   const mediaTitle = id => {
@@ -63,7 +63,11 @@
     return `<article class="module-card module-${id}"><h3><a class="stretched-link" href="#/${id}">${m.name}<span>${arrow}</span></a></h3><p>${t(m.summary)}</p>${visual(m.overviewMedia ?? id, { autoplay: true })}</article>`;
   }
   function systemHub() {
-    return `<div class="system-hub${D.media.system.video ? ' has-video' : ''}">${D.media.system.video ? `<h3>ExRAIL System</h3>${visual('system', { autoplay: true })}` : `<div class="hub-orbit">${mark}</div><h3>ExRAIL System</h3><button class="hub-demo" type="button" data-media="system">${copy('Video coming soon', '演示视频待更新')}</button>`}</div>`;
+    return `<div class="system-hub${D.media.system.video ? ' has-video' : ''}">${D.media.system.video ? `<h3>ExRAIL System</h3>${visual('system', { autoplay: true })}` : `<div class="hub-orbit">${mark}</div><h3>ExRAIL System</h3><p>${t(D.system.summary)}</p><a class="hub-demo" href="#pipeline">${copy('Explore the pipeline', '查看系统流程')}${arrow}</a>`}</div>`;
+  }
+  function systemPipeline() {
+    const ids = Object.keys(D.modules);
+    return `<section class="system-pipeline" id="pipeline"><div class="section-heading"><div><h2>${copy('From observations to action.', '从观测到行动。')}</h2></div></div><p class="pipeline-intro">${t(D.system.description)}</p><ol class="system-flow">${ids.map((id, index) => `<li><a href="#/${id}"><h3>${icon(id)}<span>${D.modules[id].name}</span></h3><p>${t(D.system.handoffs[id])}</p></a>${index < ids.length - 1 ? `<span class="pipeline-arrow" aria-hidden="true">${arrow}</span>` : ''}</li>`).join('')}</ol><p class="system-feedback">${arrow}<span>${t(D.system.feedback)}</span></p></section>`;
   }
   function systemConnections() {
     return `<svg class="system-connectors" preserveAspectRatio="none" aria-hidden="true"><path/>${Object.keys(D.modules).map(() => '<circle class="flow-dot" r="4"><animateMotion dur="4s" repeatCount="indefinite"/></circle>').join('')}</svg>`;
@@ -102,27 +106,28 @@
   function paperRow(p) {
     const resources = [
       p.code ? extLink(p.code, copy('Code', '代码')) : '',
-      p.project ? extLink(p.project, copy('Project page', '项目主页')) : ''
+      p.project ? extLink(p.project, copy('Project page', '项目主页')) : '',
+      p.publication ? extLink(p.publication, copy('Proceedings', '会议论文')) : ''
     ].filter(Boolean).join('');
     return `<article class="paper-row" data-paper="${p.id}">
       <a class="paper-image" href="${url(p)}" target="_blank" rel="noopener noreferrer" aria-label="${p.title}"><img src="${p.image}" alt="${p.name} ${copy('paper figure', '论文插图')}" width="240" height="150" loading="lazy"></a>
       <div class="paper-info">
-        <div class="paper-meta"><span class="mono">2026</span>${p.modules.map(id => `<span class="paper-category">${moduleName(id)}</span>`).join('')}</div>
+        <div class="paper-meta"><span class="mono">${p.year ?? 2026}</span>${p.venue ? `<span class="paper-venue">${p.venue}</span>` : ''}${p.modules.map(id => `<span class="paper-category">${moduleName(id)}</span>`).join('')}</div>
         <h3>${extLink(url(p), p.title)}</h3><p>${t(p.summary)}</p>
-        <div class="paper-footer"><div class="paper-author">${person(p.lead).name} et al. <span>·</span> arXiv:${p.arxiv}</div>${resources ? `<div class="paper-resources">${resources}</div>` : ''}</div>
+        <div class="paper-footer"><div class="paper-author">${person(p.lead).name} et al. <span>·</span> ${p.reference ?? `arXiv:${p.arxiv}`}</div>${resources ? `<div class="paper-resources">${resources}</div>` : ''}</div>
       </div>
       <a class="paper-open" href="${url(p)}" target="_blank" rel="noopener noreferrer" aria-label="${copy('Read', '阅读')} ${p.name}">${external}</a>
     </article>`;
   }
   function research() {
-    return `<section class="research-section section-space" id="research"><div class="container"><div class="section-heading"><div><h2>${copy('Research, brought together.', '让研究彼此连接。')}</h2></div></div><div class="research-toolbar"><div class="filter-group" role="group" aria-label="${copy('Filter publications', '筛选论文')}">${['all', 'perception', 'memory', 'navigation'].map(id => `<button class="filter-button ${activeFilter === id ? 'active' : ''}" type="button" data-filter="${id}" aria-pressed="${activeFilter === id}">${id === 'all' ? copy('All research', '全部研究') : moduleName(id)}</button>`).join('')}</div><span class="research-count sr-only" aria-live="polite"></span></div><div id="paper-list">${D.papers.filter(p => activeFilter === 'all' || p.modules.includes(activeFilter)).map(paperRow).join('')}</div></div></section>`;
+    return `<section class="research-section section-space" id="research"><div class="container"><div class="section-heading"><div><h2>${copy('Research, brought together.', '让研究彼此连接。')}</h2></div></div><div class="research-toolbar"><div class="filter-group" role="group" aria-label="${copy('Filter publications', '筛选论文')}">${['all', ...Object.keys(D.modules)].map(id => `<button class="filter-button ${activeFilter === id ? 'active' : ''}" type="button" data-filter="${id}" aria-pressed="${activeFilter === id}">${id === 'all' ? copy('All research', '全部研究') : moduleName(id)}</button>`).join('')}</div><span class="research-count sr-only" aria-live="polite"></span></div><div id="paper-list">${D.papers.filter(p => activeFilter === 'all' || p.modules.includes(activeFilter)).map(paperRow).join('')}</div></div></section>`;
   }
   function team() {
     return `<section class="team-section section-space" id="team"><div class="container"><div class="section-heading"><div><h2>${copy('Built by curious minds.', '由好奇心驱动。')}</h2></div>${extLink(D.lab.peopleUrl, copy('Meet the whole lab', '认识实验室团队'), 'text-link')}</div><div class="team-grid">${Object.values(D.people).map(p => `<a class="person-card" href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" alt="${p.name}" width="190" height="210" loading="lazy"><div><span class="eyebrow">${t(p.role)}</span><h3>${p.name} ${external}</h3><span class="person-affiliation">PhD Student · HKUST(GZ)</span><p>${t(p.bio)}</p><span class="text-link">${copy('Personal website', '个人主页')} ${arrow}</span></div></a>`).join('')}</div></div></section>`;
   }
   function home() {
     return `<main id="main"><section class="hero container"><div class="hero-copy"><h1 tabindex="-1">${copy('See. Remember.<br><span>Find a way.</span>', '感知世界。<br>记住所需。<br><span>找到方向。</span>')}</h1><p class="hero-description">${copy('Connecting perception, memory, navigation, and action control.<br>Turning our robotics research into a shared system<br class="desktop-break"> for understanding and acting in the real world.', '连接感知、记忆、导航与动作控制，将我们的机器人研究汇集为一个理解真实世界、在真实世界中行动的系统。')}</p><div class="hero-actions"><a class="button button-primary" href="#system">${copy('Explore the system', '探索整体系统')}${arrow}</a><button class="button button-text" type="button" data-media="perception">${play}${copy('Watch perception demo', '观看感知演示')}</button></div></div><div class="hero-visual"><img class="scene-art" src="./assets/scene.svg" alt="${copy('Conceptual 3D scene: connected objects, sensor observations and a navigation path', '三维场景概念示意：相互连接的对象、传感观测与导航路径')}" width="700" height="570"></div></section>
-      <section class="system-section section-space" id="system"><div class="container"><div class="section-heading"><div><h2>${copy('The whole is connected.', '让每个模块协同思考。')}</h2></div></div><div class="system-map">${systemConnections()}${moduleCard('perception')}${moduleCard('memory')}${systemHub()}${moduleCard('navigation')}${moduleCard('control')}</div></div></section>${research()}${team()}<section class="closing-section"><div class="container"><h2>${copy('Understanding the world.<br>One connection at a time.', '理解世界，<br>从每一次连接开始。')}</h2>${extLink(D.lab.url, copy('Discover ExRAIL Lab', '了解 ExRAIL 实验室'), 'button button-dark')}</div><span class="closing-watermark" aria-hidden="true">ExRAIL</span></section></main>`;
+      <section class="system-section section-space" id="system"><div class="container"><div class="section-heading"><div><h2>${copy('The whole is connected.', '让每个模块协同思考。')}</h2></div></div><div class="system-map">${systemConnections()}${moduleCard('perception')}${moduleCard('memory')}${systemHub()}${moduleCard('navigation')}${moduleCard('control')}</div>${systemPipeline()}</div></section>${research()}${team()}<section class="closing-section"><div class="container"><h2>${copy('Understanding the world.<br>One connection at a time.', '理解世界，<br>从每一次连接开始。')}</h2>${extLink(D.lab.url, copy('Discover ExRAIL Lab', '了解 ExRAIL 实验室'), 'button button-dark')}</div><span class="closing-watermark" aria-hidden="true">ExRAIL</span></section></main>`;
   }
   function flow(m) {
     const columns = [['inputs', copy('Input', '输入')], ['processing', m.processingLabel ? t(m.processingLabel) : copy('Process', '处理')], ['outputs', copy('Output', '输出')]];
@@ -145,15 +150,17 @@
     return `<section class="detail-section detail-research"><div class="section-heading"><div><h2>${id === 'memory' ? copy('Three ideas. A richer memory.', '三项工作，丰富场景记忆。') : copy('The work behind it.', '模块背后的研究。')}</h2></div></div><div class="paper-list">${papers.map(paperRow).join('')}</div></section>`;
   }
   function demoSection(id) {
+    if (D.modules[id].showExtraVideos === false) return '';
     const groups = D.videoGroups?.[id];
     if (!groups) return `<section class="detail-section extra-video"><div><h2>${copy('A closer look, in motion.', '更多细节，动态呈现。')}</h2></div>${visual(id + 'Detail')}</section>`;
     return `<section class="detail-section demo-gallery"><div class="section-heading"><h2>${copy('A closer look, in motion.', '更多细节，动态呈现。')}</h2>${extLink('https://psg-nav.github.io/', copy('PSG-Nav project', 'PSG-Nav 项目'), 'text-link')}</div>${groups.map(group => `<div class="demo-group"><div class="demo-group-heading"><h3>${t(group.title)}</h3>${group.platformLink ? `<a class="text-link" href="#/perception">${copy('Robot platform', '硬件平台')}${arrow}</a>` : ''}</div><div class="demo-grid">${group.videos.map(key => `<article class="demo-card">${visual(key)}<h4>${mediaTitle(key)}</h4></article>`).join('')}</div></div>`).join('')}</section>`;
   }
   function detail(id) {
     const m = D.modules[id];
-    if (m.overviewOnly) return `<main id="main" class="detail-main empty-detail"><div class="container"><div class="detail-breadcrumb"><a href="#">${copy('Home', '首页')}</a><span>/</span><a href="#system">${copy('The system', '整体系统')}</a><span>/</span><span>${m.name}</span></div><div class="detail-heading"><div><h1 tabindex="-1">${m.name}</h1></div></div><div class="detail-next"><a href="#system">${arrow}${copy('Back to the system', '返回整体系统')}</a></div></div></main>`;
+    const ids = Object.keys(D.modules);
+    const nextId = ids[(ids.indexOf(id) + 1) % ids.length];
     const papers = D.papers.filter(p => p.modules.includes(id));
-    return `<main id="main" class="detail-main"><div class="container"><div class="detail-breadcrumb"><a href="#">${copy('Home', '首页')}</a><span>/</span><a href="#system">${copy('The system', '整体系统')}</a><span>/</span><span>${m.name}</span></div><div class="detail-heading"><div><h1 tabindex="-1">${m.name}<span class="detail-chinese-name">${m.chineseName}</span></h1></div><div class="lead-card">${owner(m.lead)}</div></div><nav class="module-tabs" aria-label="${copy('Research modules', '研究模块')}">${Object.keys(D.modules).map(key => `<a href="#/${key}" class="${key === id ? 'active' : ''}" ${key === id ? 'aria-current="page"' : ''}>${icon(key)}${D.modules[key].name}</a>`).join('')}</nav><section class="detail-overview"><div class="detail-overview-copy"><h2>${t(m.tagline)}</h2><p>${t(m.description)}</p><div class="tag-list">${m.tags.map(tag => `<span>${tag}</span>`).join('')}</div></div><div class="detail-visual">${visual(id, { autoplay: true })}</div></section><section class="detail-section"><div class="section-heading"><div><h2>${m.interfaceTitle ? t(m.interfaceTitle) : copy('From input to insight.', '从输入到输出。')}</h2></div></div>${flow(m)}</section>${id === 'perception' ? platform() : ''}<section class="detail-section method-section"><div class="section-heading"><div><h2>${copy('Inside the module.', '走进模块内部。')}</h2></div></div><div class="method-grid">${m.steps.map((step, i) => `<article><span class="step-number mono">0${i + 1}</span><h3>${t(step.title)}</h3><p>${t(step.text)}</p></article>`).join('')}</div></section>${detailResearch(id, papers)}${demoSection(id)}<div class="detail-next"><a href="#system">${arrow}${copy('Back to the system', '返回整体系统')}</a><a href="#/${id === 'perception' ? 'memory' : id === 'memory' ? 'navigation' : 'perception'}">${copy('Next module', '下一个模块')}<strong>${D.modules[id === 'perception' ? 'memory' : id === 'memory' ? 'navigation' : 'perception'].name}</strong>${arrow}</a></div></div></main>`;
+    return `<main id="main" class="detail-main detail-${id}"><div class="container"><div class="detail-breadcrumb"><a href="#">${copy('Home', '首页')}</a><span>/</span><a href="#system">${copy('The system', '整体系统')}</a><span>/</span><span>${m.name}</span></div><div class="detail-heading"><div><h1 tabindex="-1">${m.name}<span class="detail-chinese-name">${m.chineseName}</span></h1></div><div class="lead-card">${owner(m.lead)}</div></div><nav class="module-tabs" aria-label="${copy('Research modules', '研究模块')}">${Object.keys(D.modules).map(key => `<a href="#/${key}" class="${key === id ? 'active' : ''}" ${key === id ? 'aria-current="page"' : ''}>${icon(key)}${D.modules[key].name}</a>`).join('')}</nav><section class="detail-overview"><div class="detail-overview-copy"><h2>${t(m.tagline)}</h2><p>${t(m.description)}</p><div class="tag-list">${m.tags.map(tag => `<span>${tag}</span>`).join('')}</div></div><div class="detail-visual">${visual(id, { autoplay: true })}</div></section><section class="detail-section"><div class="section-heading"><div><h2>${m.interfaceTitle ? t(m.interfaceTitle) : copy('From input to insight.', '从输入到输出。')}</h2></div></div>${flow(m)}</section>${id === 'perception' ? platform() : ''}<section class="detail-section method-section"><div class="section-heading"><div><h2>${m.methodTitle ? t(m.methodTitle) : copy('Inside the module.', '走进模块内部。')}</h2></div></div><div class="method-grid${m.steps.length === 4 ? ' four-methods' : ''}">${m.steps.map((step, i) => `<article><span class="step-number mono">0${i + 1}</span><h3>${t(step.title)}</h3><p>${t(step.text)}</p></article>`).join('')}</div></section>${detailResearch(id, papers)}${demoSection(id)}<div class="detail-next"><a href="#system">${arrow}${copy('Back to the system', '返回整体系统')}</a><a href="#/${nextId}">${copy('Next module', '下一个模块')}<strong>${D.modules[nextId].name}</strong>${arrow}</a></div></div></main>`;
   }
   const dialog = document.querySelector('#media-dialog');
   let previewsToResume = [];
@@ -219,7 +226,7 @@
     updateCount();
     if (keepScroll) window.scrollTo({ top: scrollPosition, behavior: 'instant' });
     else {
-      const anchor = ['#system', '#research', '#team'].includes(location.hash) ? document.querySelector(location.hash) : null;
+      const anchor = ['#system', '#pipeline', '#research', '#team'].includes(location.hash) ? document.querySelector(location.hash) : null;
       if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
       else window.scrollTo({ top: 0, behavior: 'instant' });
     }

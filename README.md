@@ -1,6 +1,6 @@
 # ExRAIL Research Demo
 
-实验室机器人研究展示网站初版。总览展示 Perception / Memory / Navigation / Action Control 四个模块，前三个模块含详情页，Action Control 详情页暂留空。支持中英文切换、论文筛选及视频弹窗，适配桌面与手机。
+实验室机器人研究展示网站。总览展示 Perception / Memory / Navigation / Action Control 四个模块、系统数据流、八篇论文及三位负责人，每个模块均含详情页。支持中英文切换、论文筛选及视频弹窗，适配桌面与手机。
 
 在线访问：<https://cyandyue.github.io/ExRAIL_Demo/>
 
@@ -21,6 +21,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 | 字段 | 内容 |
 | --- | --- |
+| `system` | 系统概述、模块间数据流与行动反馈 |
 | `people` | 姓名、头像、个人主页、研究介绍 |
 | `media` | 首页与详情页的视频、封面 |
 | `videoGroups` | Navigation 视频分组及各组录像列表 |
@@ -40,13 +41,15 @@ memory: {
 }
 ```
 
-`system` 对应整体系统视频；`perception`、`memory`、`navigation` 默认供首页及对应详情页的主演示共用。模块的 `overviewMedia` 可指定独立的首页媒体条目；`perceptionDetail`、`memoryDetail`、`navigationDetail` 对应详情页的补充视频。
+`media.system` 对应整体系统视频；`perception`、`memory`、`navigation`、`control` 默认供首页及对应详情页的主演示共用。模块的 `overviewMedia` 可指定独立的首页媒体条目；`perceptionDetail`、`memoryDetail`、`navigationDetail` 对应详情页的补充视频。
 
 目前 `perception` 接入平台感知录像，`navigation` 接入 PSG-Nav 真实场景录像。首页 Memory 使用独立的 `memoryOverview` 条目，播放用户提供的 PORTER 录像（`material/porter.mp4`）；原始 `porter.mov` 保留本地，Git 只收录网页使用的 MP4 与封面。Navigation 的补充演示包含真实场景、EEC 纠错与开放词汇三组，共九段录像，全部下载到本地。其他视频设置为 `null` 时显示概念示意与待更新标记，不会产生空播放器。
 
 首页和各模块详情页的主演示会静音、循环、行内自动播放，可以暂停；点击视频会在弹窗中接续当前播放位置，关闭后恢复此前正在播放的预览。视频集中的录像点击播放。
 
-Action Control 总览卡片使用 `material/control.mp4`。四个等大的模块卡片围绕居中的 System 对称分布：Perception 左上、Memory 右上、Navigation 左下、Action Control 右下。`modules.control.overviewOnly` 使 `#/control` 只保留标题与返回入口，等待后续补充详情。
+Action Control 总览与详情页使用 `material/control.mp4`，负责人为 Zhaofan Zhang，详情包括策略输入输出、四项互补研究与四篇论文。`showExtraVideos: false` 隐藏尚无额外录像的视频集区域。
+
+四个等大的模块卡片围绕居中的 System 对称分布：Perception 左上、Memory 右上、Navigation 左下、Action Control 右下。中央入口跳转到 `#pipeline`，以四阶段数据流与行动反馈说明系统设计。整体系统录像补充到 `media.system` 后，中央卡片会自动切换为视频预览。
 
 ### 页面与样式
 
@@ -76,6 +79,7 @@ Action Control 总览卡片使用 `material/control.mp4`。四个等大的模块
 - 感知硬件展示使用 PSG-Nav 项目提供的清晰小车照片，当前方案采用用户提供的 multi-fastlio 与 LiDAR 修正深度配置。Perception 详情页聚焦输入输出与硬件，已移除论文区域。
 - Memory 按 JITOMA、RAG-3DSG、PORTER 分别展示；概览中的输入输出是研究方法的模块级整理。
 - Navigation 根据 PSG-Nav 摘要整理，负责人按论文第一作者选 Rufeng Chen。
+- Action Control 根据 DRIQN、Adaptive-Critical、RQIQN、PAIQN 的论文、会议页面及作者项目页整理，负责人由用户指定为 Zhaofan Zhang。四项工作按互补方向介绍，不表述为一个已经联合实现的算法。策略 IO 与系统数据流是模块接口设计概述。
 - 首页三维场景、记忆图及导航路径是概念示意；实际实验演示通过视频呈现。
 - 全部展示资源随站点保存在本地；运行页面无需连接字体或图片 CDN。外部论文及个人主页链接仍指向原站点。
 

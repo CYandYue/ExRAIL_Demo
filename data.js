@@ -1,9 +1,21 @@
 /* All editable research content and media live here. Paths are relative to index.html. */
 window.EXRAIL = {
   lab: { name: 'ExRAIL', url: 'https://xieslabhkustgz.github.io/', peopleUrl: 'https://xieslabhkustgz.github.io/people/' },
+  system: {
+    summary: { en: 'From observations to risk-sensitive actions.', zh: '从环境观测到风险敏感的行动。' },
+    description: { en: 'Perception supplies aligned observations. Memory organizes scene knowledge. Navigation selects where to go, and Action Control studies how to act under uncertainty.', zh: '感知提供配准后的观测，记忆组织场景知识，导航决定前往哪里，动作控制研究如何在不确定性下选择行动。' },
+    handoffs: {
+      perception: { en: 'RGB-D, poses & point clouds', zh: 'RGB-D、位姿与点云' },
+      memory: { en: 'Task-relevant scene knowledge', zh: '与任务相关的场景知识' },
+      navigation: { en: 'Goals, waypoints & landmarks', zh: '目标、航点与导航地标' },
+      control: { en: 'Risk-sensitive action selection', zh: '风险敏感的动作选择' }
+    },
+    feedback: { en: 'Action outcomes become new observations, informing scene memory and the next decision.', zh: '行动结果形成新的观测，为场景记忆更新与下一步决策提供信息。' }
+  },
   people: {
     yue: { name: 'Yue Chang', chineseName: '常越', image: './assets/people/yue-chang.jpg', url: 'https://cyandyue.github.io/HomePage/', role: { en: 'Perception & Memory', zh: '感知与记忆' }, bio: { en: 'Building reliable scene representations and task-driven memory for embodied agents.', zh: '研究可靠的三维场景表示与任务驱动的具身智能记忆。' } },
-    rufeng: { name: 'Rufeng Chen', image: './assets/people/rufeng-chen.jpg', url: 'https://chenrf1121.github.io/', role: { en: 'Navigation', zh: '导航' }, bio: { en: 'Enabling embodied agents to navigate with semantic understanding and uncertainty-aware decisions.', zh: '研究结合语义理解与不确定性决策的具身智能导航。' } }
+    rufeng: { name: 'Rufeng Chen', image: './assets/people/rufeng-chen.jpg', url: 'https://chenrf1121.github.io/', role: { en: 'Navigation', zh: '导航' }, bio: { en: 'Enabling embodied agents to navigate with semantic understanding and uncertainty-aware decisions.', zh: '研究结合语义理解与不确定性决策的具身智能导航。' } },
+    zhaofan: { name: 'Zhaofan Zhang', image: './assets/people/zhaofan-zhang.jpg', url: 'https://zhangzhaofan.github.io/', role: { en: 'Action Control', zh: '动作控制' }, bio: { en: 'Studying distributional reinforcement learning, uncertainty-robust navigation, and risk-sensitive policies.', zh: '研究分布强化学习、不确定性鲁棒导航与风险敏感策略。' } }
   },
   /* Set video to a relative MP4 path when a recording is ready. */
   media: {
@@ -65,6 +77,38 @@ window.EXRAIL = {
       summary: { en: 'Represent semantic uncertainty in a probabilistic scene graph, reason across possible worlds, and calibrate detections using past experience.', zh: '以概率场景图表示语义不确定性，跨多个可能世界进行导航决策，并利用历史经验校准检测结果。' },
       input: { en: 'Visual observations + open-vocabulary goal + experience', zh: '视觉观测 + 开放词汇目标 + 历史经验' }, output: { en: 'Probabilistic scene graph + navigation landmark decisions', zh: '概率场景图 + 导航地标决策' },
       feature: { en: 'Reason over uncertainty', zh: '不确定性推理' }
+    },
+    {
+      id: 'driqn', name: 'DRIQN', arxiv: '2512.00030', year: 2026, venue: 'IJCAI 2026', modules: ['control'], lead: 'zhaofan', image: './assets/papers/driqn.png', publication: 'https://ijcai.org/proceedings/2026/847',
+      title: 'Perturbation-Resilient Autonomous Navigation with Distributionally Robust Reinforcement Learning',
+      authors: 'Zhaofan Zhang, Minghao Yang, Sihong Xie, Hui Xiong',
+      summary: { en: 'Improve navigation under heterogeneous observation noise. DRIQN combines implicit quantile networks with distributionally robust optimization over noise subgroups.', zh: '面向异质观测噪声，将隐式分位数网络与针对噪声子群的分布鲁棒优化结合，提升导航策略的抗扰能力。' },
+      input: { en: 'Noisy observations + replay subgroups', zh: '带噪观测与经验回放子群' }, output: { en: 'Observation-robust navigation policy', zh: '对观测扰动更鲁棒的导航策略' },
+      feature: { en: 'Handle observation noise', zh: '应对观测噪声' }
+    },
+    {
+      id: 'adaptive-critical', name: 'Adaptive-Critical', url: 'https://ieeexplore.ieee.org/abstract/document/11776885', reference: 'IEEE Xplore · 11776885', year: 2026, venue: 'IROS 2026', modules: ['control'], lead: 'zhaofan', image: './assets/papers/adaptive-critical.png', project: 'https://zhangzhaofan.github.io/projects/adaptive-critical/',
+      title: 'Adaptive-Critical: Identifying Critical States for Risk-Sensitive Navigation via Distributional Reinforcement Learning',
+      authors: 'Zhaofan Zhang, Sihong Xie, Hui Xiong',
+      summary: { en: 'Adapt conservatism to the current state. Distributional criticality signals and sensory cues identify situations where decision errors are most costly.', zh: '结合回报分布中的关键性信号与传感线索，识别决策错误代价较高的状态，并据此调节策略的保守程度。' },
+      input: { en: 'Return distributions + sensory cues', zh: '回报分布与传感线索' }, output: { en: 'State-dependent risk-sensitive policy', zh: '随状态调整的风险敏感策略' },
+      feature: { en: 'Recognize critical states', zh: '识别关键状态' }
+    },
+    {
+      id: 'rqiqn', name: 'RQIQN', arxiv: '2605.08182', year: 2026, venue: 'NeurIPS 2026', modules: ['control'], lead: 'zhaofan', image: './assets/papers/rqiqn.png', code: 'https://github.com/FANnn100/RQIQN',
+      title: 'Quantile Geometry Regularization for Distributional Reinforcement Learning',
+      authors: 'Zhaofan Zhang, Minghao Yang, Rufeng Chen, Sihong Xie, Hui Xiong',
+      summary: { en: 'Counter collapsed return distributions with a Wasserstein-robust, quantile-dependent target correction that regularizes quantile geometry.', zh: '通过基于 Wasserstein 分布鲁棒估计的分位数相关目标修正，约束分位数几何，缓解回报分布退化。' },
+      input: { en: 'Sampled quantiles + Bellman targets', zh: '采样分位数与 Bellman 目标' }, output: { en: 'Regularized return-distribution estimates', zh: '经几何正则化的回报分布估计' },
+      feature: { en: 'Preserve quantile geometry', zh: '保持分位数几何' }
+    },
+    {
+      id: 'paiqn', name: 'PAIQN', arxiv: '2611.09932', year: 2026, modules: ['control'], lead: 'zhaofan', image: './assets/papers/paiqn.png',
+      title: 'Preference-Augmented Distributional Reinforcement Learning for Risk-Sensitive Navigation',
+      authors: 'Zhaofan Zhang, Yue Chang, Rufeng Chen, Hechang Chen, Sihong Xie, Hui Xiong',
+      summary: { en: 'Explore diverse quantile-weight preferences during training, then optimize against worst-case preference distributions for conservative action selection.', zh: '训练时通过分位数权重分布探索多种风险偏好，部署时针对最坏情形偏好进行优化，以选择更保守的行动。' },
+      input: { en: 'Return distributions + preference distributions', zh: '回报分布与风险偏好分布' }, output: { en: 'Preference-robust action selection', zh: '对风险偏好变化更鲁棒的动作选择' },
+      feature: { en: 'Reason across risk preferences', zh: '跨风险偏好进行决策' }
     }
   ],
   modules: {
@@ -124,8 +168,22 @@ window.EXRAIL = {
       ]
     },
     control: {
-      number: '04', name: 'Action Control', chineseName: '动作控制', overviewOnly: true,
-      summary: { en: 'Employing distributional RL as a risk-sensitive decision-making policy', zh: '采用分布强化学习构建风险敏感的决策策略。' }
+      number: '04', name: 'Action Control', chineseName: '动作控制', lead: 'zhaofan', showExtraVideos: false, tags: ['Distributional RL', 'Risk sensitivity', 'Robust policies'],
+      summary: { en: 'Employing distributional RL as a risk-sensitive decision-making policy', zh: '采用分布强化学习构建风险敏感的决策策略。' },
+      tagline: { en: 'Risk-sensitive decisions from return distributions.', zh: '从回报分布出发，作出风险敏感决策。' },
+      description: { en: 'Action Control studies how an agent chooses actions under uncertainty using the full distribution of future returns. Four complementary works address noisy observations (DRIQN), state-dependent criticality (Adaptive-Critical), quantile geometry (RQIQN), and changing risk preferences (PAIQN). The demo compares IQN and PAIQN in an autonomous surface vehicle navigation scenario.', zh: '动作控制研究如何利用未来回报的完整分布，在不确定性下选择行动。四项互补研究分别关注带噪观测（DRIQN）、状态相关的关键性（Adaptive-Critical）、分位数几何（RQIQN）与变化的风险偏好（PAIQN）。演示以自主水面航行器导航为场景，对比 IQN 与 PAIQN。' },
+      interfaceTitle: { en: 'Policy IO', zh: '策略输入与输出' },
+      processingLabel: { en: 'Policy', zh: '策略' },
+      inputs: { en: ['Local observations & vehicle state', 'Navigation goal or waypoint', 'Risk preferences & uncertainty cues'], zh: ['局部观测与载体状态', '导航目标或航点', '风险偏好与不确定性线索'] },
+      processing: { en: ['Estimate action-return distributions', 'Assess state-dependent risk', 'Select robust actions'], zh: ['估计各动作的回报分布', '评估状态相关的风险', '选择鲁棒动作'] },
+      outputs: { en: ['Selected action or control command', 'Action-return distributions', 'Risk-sensitive action evaluations'], zh: ['选定动作或控制指令', '各动作的回报分布', '风险敏感的动作评估'] },
+      methodTitle: { en: 'Four perspectives on risk.', zh: '从四个角度研究风险。' },
+      steps: [
+        { title: { en: 'Observation robustness · DRIQN', zh: '观测鲁棒性 · DRIQN' }, text: { en: 'Model heterogeneous noise through replay subgroups and optimize for difficult observation conditions with distributionally robust learning.', zh: '通过经验回放子群建模异质噪声，以分布鲁棒学习应对困难观测条件。' } },
+        { title: { en: 'Critical states · Adaptive-Critical', zh: '关键状态 · Adaptive-Critical' }, text: { en: 'Combine distributional criticality signals with sensory cues to adapt conservatism to the current decision state.', zh: '结合回报分布中的关键性信号与传感线索，根据当前决策状态调整策略的保守程度。' } },
+        { title: { en: 'Quantile geometry · RQIQN', zh: '分位数几何 · RQIQN' }, text: { en: 'Regularize quantile geometry with a Wasserstein-robust target correction, mitigating degenerate return-distribution estimates.', zh: '使用 Wasserstein 分布鲁棒目标修正约束分位数几何，缓解回报分布估计退化。' } },
+        { title: { en: 'Risk preferences · PAIQN', zh: '风险偏好 · PAIQN' }, text: { en: 'Expose the policy to diverse risk preferences during training and optimize against worst-case preferences when choosing actions.', zh: '训练时让策略接触多种风险偏好，在动作选择时针对最坏情形偏好进行优化。' } }
+      ]
     }
   }
 };
