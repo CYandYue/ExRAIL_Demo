@@ -15,6 +15,7 @@
 | `platform/realworld.jpg` | 同上，论文真实机器人部署插图完整渲染 |
 | `platform/perception-poster.jpg` | 用户提供的 `material/perception.mp4` 第 3 秒画面 |
 | `memory/porter-poster.jpg` | 用户提供的 `material/porter.mov` 第 2 秒画面 |
+| `control/control-poster.jpg` | 用户于 2026-12-16 提供的 `material/control.mp4` 第 8 秒画面；录像用于总览页 Action Control |
 | `navigation/*.jpg` | 以下 PSG-Nav 演示录像约 65% 播放进度的画面，展示已积累的场景图与导航状态 |
 | `scene.svg`、`memory.svg`、`navigation.svg`、`perception.svg` | 本站绘制的概念示意图，不代表真实实验观测 |
 | `favicon.svg` | 本站绘制的展示标记 |

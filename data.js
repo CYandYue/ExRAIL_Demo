@@ -12,6 +12,7 @@ window.EXRAIL = {
     memory: { video: null, poster: './assets/memory.svg' },
     memoryOverview: { module: 'memory', video: './material/porter.mp4', poster: './assets/memory/porter-poster.jpg' },
     navigation: { video: './material/navigation/real-chair.mp4', poster: './assets/navigation/real-chair.jpg' },
+    control: { video: './material/control.mp4', poster: './assets/control/control-poster.jpg' },
     perceptionDetail: { video: null, poster: './assets/perception.svg' },
     memoryDetail: { video: null, poster: './assets/memory.svg' },
     navigationDetail: { video: null, poster: './assets/navigation.svg' },
@@ -121,6 +122,10 @@ window.EXRAIL = {
         { title: { en: 'Reason across worlds', zh: '跨可能世界推理' }, text: { en: 'Sample plausible worlds and evaluate landmark compatibility to support navigation decisions.', zh: '采样可能的世界配置，评估地标与这些配置的兼容性，支持导航决策。' } },
         { title: { en: 'Learn from experience', zh: '从历史经验中学习' }, text: { en: 'Cross-check detections against memories of past successes and failures to reduce false positives.', zh: '将检测结果与历史成功及失败经验交叉验证，减少误检。' } }
       ]
+    },
+    control: {
+      number: '04', name: 'Action Control', chineseName: '动作控制', overviewOnly: true,
+      summary: { en: 'Employing distributional RL as a risk-sensitive decision-making policy', zh: '采用分布强化学习构建风险敏感的决策策略。' }
     }
   }
 };

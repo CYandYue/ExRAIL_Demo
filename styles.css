@@ -97,6 +97,13 @@ body{font-size:16px;line-height:1.8}
 .system-map>.module-memory{grid-column:3;grid-row:1}
 .system-map>.system-hub{grid-column:2;grid-row:1;align-self:center;margin-top:66px}
 .system-map>.module-navigation{grid-column:2;grid-row:2}
+.system-map>.module-control{grid-column:3;grid-row:2}
+.module-control .media-preview{aspect-ratio:16/9;background:white}
+.module-control .media-preview>video,.module-control .media-preview>img{object-fit:contain}
+.empty-detail>.container{min-height:60vh;display:flex;flex-direction:column}
+.empty-detail .detail-next{margin-top:auto}
+.module-tabs{overflow-x:auto}
+.module-tabs>a{white-space:nowrap;flex-shrink:0}
 .system-connectors{height:100%;z-index:0}
 .platform-grid{align-items:center}
 .demo-group{margin-top:40px}

@@ -15,7 +15,8 @@
   const icons = {
     perception: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>',
     memory: '<circle cx="5" cy="7" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="13" r="2"/><circle cx="5" cy="20" r="2"/><circle cx="20" cy="19" r="2"/><path d="m7 8 4 4m2-1 4-4m-5 8-5 4m7-5 4 4"/>',
-    navigation: '<path d="m12 3 8 18-8-5-8 5L12 3Z"/><path d="M12 7v9"/>'
+    navigation: '<path d="m12 3 8 18-8-5-8 5L12 3Z"/><path d="M12 7v9"/>',
+    control: '<path d="M6 3v6m0 4v8M12 3v12m0 4v2M18 3v2m0 4v12"/><circle cx="6" cy="11" r="2"/><circle cx="12" cy="17" r="2"/><circle cx="18" cy="7" r="2"/>'
   };
   const icon = id => `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">${icons[id]}</svg>`;
   const moduleName = id => language === 'zh' ? `${D.modules[id].chineseName}` : D.modules[id].name;
@@ -64,6 +65,9 @@
   function systemHub() {
     return `<div class="system-hub${D.media.system.video ? ' has-video' : ''}">${D.media.system.video ? `<h3>ExRAIL System</h3>${visual('system', { autoplay: true })}` : `<div class="hub-orbit">${mark}</div><h3>ExRAIL System</h3><button class="hub-demo" type="button" data-media="system">${copy('Video coming soon', '演示视频待更新')}</button>`}</div>`;
   }
+  function systemConnections() {
+    return `<svg class="system-connectors" preserveAspectRatio="none" aria-hidden="true"><path/>${Object.keys(D.modules).map(() => '<circle class="flow-dot" r="4"><animateMotion dur="4s" repeatCount="indefinite"/></circle>').join('')}</svg>`;
+  }
   let connectionObserver = null;
   function connectSystem() {
     connectionObserver?.disconnect();
@@ -71,18 +75,27 @@
     if (!map) return;
     const svg = map.querySelector('.system-connectors');
     const hub = map.querySelector('.system-hub');
-    const modules = ['perception', 'memory', 'navigation'].map(id => map.querySelector(`.module-${id}`));
+    const modules = [...map.querySelectorAll('.module-card')];
     const update = () => {
       if (getComputedStyle(svg).display === 'none') return;
       const bounds = map.getBoundingClientRect();
       const center = hub.getBoundingClientRect();
       svg.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
-      const paths = modules.map((module, index) => {
+      const paths = modules.map(module => {
         const rect = module.getBoundingClientRect();
-        if (index === 2) return `M${rect.x + rect.width / 2 - bounds.x} ${rect.top - bounds.y} L${center.x + center.width / 2 - bounds.x} ${center.bottom - bounds.y}`;
-        const startX = (index === 0 ? rect.right : rect.left) - bounds.x;
+        if (rect.top >= center.bottom) {
+          const startX = rect.x + rect.width / 2 - bounds.x;
+          const startY = rect.top - bounds.y;
+          const offset = Math.sign(startX - (center.x + center.width / 2 - bounds.x)) * center.width * .3;
+          const endX = center.x + center.width / 2 - bounds.x + offset;
+          const endY = center.bottom - bounds.y;
+          const bendY = (startY + endY) / 2;
+          return `M${startX} ${startY} C${startX} ${bendY} ${endX} ${bendY} ${endX} ${endY}`;
+        }
+        const onLeft = rect.x + rect.width / 2 < center.x + center.width / 2;
+        const startX = (onLeft ? rect.right : rect.left) - bounds.x;
         const startY = rect.y + rect.height / 2 - bounds.y;
-        const endX = (index === 0 ? center.left : center.right) - bounds.x;
+        const endX = (onLeft ? center.left : center.right) - bounds.x;
         const endY = center.y + center.height / 2 - bounds.y;
         const bendX = (startX + endX) / 2;
         return `M${startX} ${startY} C${bendX} ${startY} ${bendX} ${endY} ${endX} ${endY}`;
@@ -116,8 +129,8 @@
     return `<section class="team-section section-space" id="team"><div class="container"><div class="section-heading"><div><h2>${copy('Built by curious minds.', '由好奇心驱动。')}</h2></div>${extLink(D.lab.peopleUrl, copy('Meet the whole lab', '认识实验室团队'), 'text-link')}</div><div class="team-grid">${Object.values(D.people).map(p => `<a class="person-card" href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" alt="${p.name}" width="190" height="210" loading="lazy"><div><span class="eyebrow">${t(p.role)}</span><h3>${p.name} ${external}</h3><span class="person-affiliation">PhD Student · HKUST(GZ)</span><p>${t(p.bio)}</p><span class="text-link">${copy('Personal website', '个人主页')} ${arrow}</span></div></a>`).join('')}</div></div></section>`;
   }
   function home() {
-    return `<main id="main"><section class="hero container"><div class="hero-copy"><h1 tabindex="-1">${copy('See. Remember.<br><span>Find a way.</span>', '感知世界。<br>记住所需。<br><span>找到方向。</span>')}</h1><p class="hero-description">${copy('Connecting perception, memory, and navigation.<br>Turning our robotics research into a shared system<br class="desktop-break"> for understanding and acting in the real world.', '连接感知、记忆与导航，将我们的机器人研究汇集为一个理解真实世界、在真实世界中行动的系统。')}</p><div class="hero-actions"><a class="button button-primary" href="#system">${copy('Explore the system', '探索整体系统')}${arrow}</a><button class="button button-text" type="button" data-media="perception">${play}${copy('Watch perception demo', '观看感知演示')}</button></div></div><div class="hero-visual"><img class="scene-art" src="./assets/scene.svg" alt="${copy('Conceptual 3D scene: connected objects, sensor observations and a navigation path', '三维场景概念示意：相互连接的对象、传感观测与导航路径')}" width="700" height="570"></div></section>
-      <section class="system-section section-space" id="system"><div class="container"><div class="section-heading"><div><h2>${copy('The whole is connected.', '让每个模块协同思考。')}</h2></div></div><div class="system-map"><svg class="system-connectors" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true"><path d="M360 180 C405 180 405 222 420 222M840 180 C795 180 795 222 780 222M600 320V410"/><circle class="flow-dot flow-one" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M360 180 C405 180 405 222 420 222"/></circle><circle class="flow-dot flow-two" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M840 180 C795 180 795 222 780 222"/></circle><circle class="flow-dot flow-three" r="4"><animateMotion dur="4s" repeatCount="indefinite" path="M600 410V320"/></circle></svg>${moduleCard('perception')}${moduleCard('memory')}${systemHub()}${moduleCard('navigation')}</div></div></section>${research()}${team()}<section class="closing-section"><div class="container"><h2>${copy('Understanding the world.<br>One connection at a time.', '理解世界，<br>从每一次连接开始。')}</h2>${extLink(D.lab.url, copy('Discover ExRAIL Lab', '了解 ExRAIL 实验室'), 'button button-dark')}</div><span class="closing-watermark" aria-hidden="true">ExRAIL</span></section></main>`;
+    return `<main id="main"><section class="hero container"><div class="hero-copy"><h1 tabindex="-1">${copy('See. Remember.<br><span>Find a way.</span>', '感知世界。<br>记住所需。<br><span>找到方向。</span>')}</h1><p class="hero-description">${copy('Connecting perception, memory, navigation, and action control.<br>Turning our robotics research into a shared system<br class="desktop-break"> for understanding and acting in the real world.', '连接感知、记忆、导航与动作控制，将我们的机器人研究汇集为一个理解真实世界、在真实世界中行动的系统。')}</p><div class="hero-actions"><a class="button button-primary" href="#system">${copy('Explore the system', '探索整体系统')}${arrow}</a><button class="button button-text" type="button" data-media="perception">${play}${copy('Watch perception demo', '观看感知演示')}</button></div></div><div class="hero-visual"><img class="scene-art" src="./assets/scene.svg" alt="${copy('Conceptual 3D scene: connected objects, sensor observations and a navigation path', '三维场景概念示意：相互连接的对象、传感观测与导航路径')}" width="700" height="570"></div></section>
+      <section class="system-section section-space" id="system"><div class="container"><div class="section-heading"><div><h2>${copy('The whole is connected.', '让每个模块协同思考。')}</h2></div></div><div class="system-map">${systemConnections()}${moduleCard('perception')}${moduleCard('memory')}${systemHub()}${moduleCard('navigation')}${moduleCard('control')}</div></div></section>${research()}${team()}<section class="closing-section"><div class="container"><h2>${copy('Understanding the world.<br>One connection at a time.', '理解世界，<br>从每一次连接开始。')}</h2>${extLink(D.lab.url, copy('Discover ExRAIL Lab', '了解 ExRAIL 实验室'), 'button button-dark')}</div><span class="closing-watermark" aria-hidden="true">ExRAIL</span></section></main>`;
   }
   function flow(m) {
     const columns = [['inputs', copy('Input', '输入')], ['processing', m.processingLabel ? t(m.processingLabel) : copy('Process', '处理')], ['outputs', copy('Output', '输出')]];
@@ -146,6 +159,7 @@
   }
   function detail(id) {
     const m = D.modules[id];
+    if (m.overviewOnly) return `<main id="main" class="detail-main empty-detail"><div class="container"><div class="detail-breadcrumb"><a href="#">${copy('Home', '首页')}</a><span>/</span><a href="#system">${copy('The system', '整体系统')}</a><span>/</span><span>${m.name}</span></div><div class="detail-heading"><div><h1 tabindex="-1">${m.name}</h1></div></div><div class="detail-next"><a href="#system">${arrow}${copy('Back to the system', '返回整体系统')}</a></div></div></main>`;
     const papers = D.papers.filter(p => p.modules.includes(id));
     return `<main id="main" class="detail-main"><div class="container"><div class="detail-breadcrumb"><a href="#">${copy('Home', '首页')}</a><span>/</span><a href="#system">${copy('The system', '整体系统')}</a><span>/</span><span>${m.name}</span></div><div class="detail-heading"><div><h1 tabindex="-1">${m.name}<span class="detail-chinese-name">${m.chineseName}</span></h1></div><div class="lead-card">${owner(m.lead)}</div></div><nav class="module-tabs" aria-label="${copy('Research modules', '研究模块')}">${Object.keys(D.modules).map(key => `<a href="#/${key}" class="${key === id ? 'active' : ''}" ${key === id ? 'aria-current="page"' : ''}>${icon(key)}${D.modules[key].name}</a>`).join('')}</nav><section class="detail-overview"><div class="detail-overview-copy"><h2>${t(m.tagline)}</h2><p>${t(m.description)}</p><div class="tag-list">${m.tags.map(tag => `<span>${tag}</span>`).join('')}</div></div><div class="detail-visual">${visual(id, { autoplay: true })}</div></section><section class="detail-section"><div class="section-heading"><div><h2>${m.interfaceTitle ? t(m.interfaceTitle) : copy('From input to insight.', '从输入到输出。')}</h2></div></div>${flow(m)}</section>${id === 'perception' ? platform() : ''}<section class="detail-section method-section"><div class="section-heading"><div><h2>${copy('Inside the module.', '走进模块内部。')}</h2></div></div><div class="method-grid">${m.steps.map((step, i) => `<article><span class="step-number mono">0${i + 1}</span><h3>${t(step.title)}</h3><p>${t(step.text)}</p></article>`).join('')}</div></section>${detailResearch(id, papers)}${demoSection(id)}<div class="detail-next"><a href="#system">${arrow}${copy('Back to the system', '返回整体系统')}</a><a href="#/${id === 'perception' ? 'memory' : id === 'memory' ? 'navigation' : 'perception'}">${copy('Next module', '下一个模块')}<strong>${D.modules[id === 'perception' ? 'memory' : id === 'memory' ? 'navigation' : 'perception'].name}</strong>${arrow}</a></div></div></main>`;
   }

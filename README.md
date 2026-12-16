@@ -1,6 +1,6 @@
 # ExRAIL Research Demo
 
-实验室机器人研究展示网站初版。包含系统首页、Perception / Memory / Navigation 三个详情页、中英文切换、论文筛选及视频弹窗，适配桌面与手机。
+实验室机器人研究展示网站初版。总览展示 Perception / Memory / Navigation / Action Control 四个模块，前三个模块含详情页，Action Control 详情页暂留空。支持中英文切换、论文筛选及视频弹窗，适配桌面与手机。
 
 在线访问：<https://cyandyue.github.io/ExRAIL_Demo/>
 
@@ -46,6 +46,8 @@ memory: {
 
 首页和各模块详情页的主演示会静音、循环、行内自动播放，可以暂停；点击视频会在弹窗中接续当前播放位置，关闭后恢复此前正在播放的预览。视频集中的录像点击播放。
 
+Action Control 总览卡片使用 `material/control.mp4`，位于 Navigation 右侧；`modules.control.overviewOnly` 使 `#/control` 只保留标题与返回入口，等待后续补充详情。
+
 ### 页面与样式
 
 - `index.html`：页面入口与视频弹窗容器。
@@ -81,7 +83,7 @@ memory: {
 
 Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
 
-用标题、留白与布局表达层次，去掉无助于理解的装饰性文字和重复提示；保留用于说明图意、传达研究信息的标注，并保证可读。后续修改遵循 [AGENTS.md](AGENTS.md)。总览页的三个红点均从模块流向 System。
+用标题、留白与布局表达层次，去掉无助于理解的装饰性文字和重复提示；保留用于说明图意、传达研究信息的标注，并保证可读。后续修改遵循 [AGENTS.md](AGENTS.md)。总览页的四个红点均从模块流向 System。
 
 文字是否保留按用途判断：示意图中的对象名称、机器人、路径、坐标轴和图例用于解释图意，应保留并保证可读；清理的是装饰性或重复文字。
 
