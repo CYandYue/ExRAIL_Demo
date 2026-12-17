@@ -7,6 +7,7 @@
 | `people/yue-chang.jpg` | [实验室人员页](https://xieslabhkustgz.github.io/people/)，[原图](https://xieslabhkustgz.github.io/author/yue-chang/avatar_hu6034975479145335941.jpg) |
 | `people/rufeng-chen.jpg` | [实验室人员页](https://xieslabhkustgz.github.io/people/)，[原图](https://xieslabhkustgz.github.io/author/rufeng-chen/avatar_hu407765086258150375.jpg) |
 | `people/zhaofan-zhang.jpg` | [实验室人员页](https://xieslabhkustgz.github.io/people/)，[原图](https://xieslabhkustgz.github.io/author/zhaofan-zhang/avatar_hu6515251662307657968.jpg)；姓名、研究方向与主页链接根据 [Zhaofan Zhang 个人主页](https://zhangzhaofan.github.io/) 核实 |
+| `people/sihong-xie.jpg` | 于 2026-12-17 从[实验室人员页](https://xieslabhkustgz.github.io/people/)下载，[原图](https://xieslabhkustgz.github.io/author/sihong-xie/avatar_hu10438819452581734078.jpg)；姓名、Associate Professor 职称、实验室负责人身份与研究方向由[个人主页](https://sihongxie.github.io/)和[实验室个人页](https://xieslabhkustgz.github.io/author/sihong-xie/)核实 |
 | `papers/jitoma.png` | [Yue Chang 个人主页原图](https://cyandyue.github.io/HomePage/images/JITOMA.png) |
 | `papers/rag-3dsg.png` | [Yue Chang 个人主页原图](https://cyandyue.github.io/HomePage/images/RAG3DSG_web.png) |
 | `papers/porter.png` | [Yue Chang 个人主页原图](https://cyandyue.github.io/HomePage/images/PORTER.png) |

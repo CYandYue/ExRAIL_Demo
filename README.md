@@ -1,6 +1,6 @@
 # ExRAIL Research Demo
 
-实验室机器人研究展示网站。总览展示 Perception / Memory / Navigation / Action Control 四个模块、系统数据流、八篇论文及三位负责人，每个模块均含详情页。支持中英文切换、论文筛选及视频弹窗，适配桌面与手机。
+实验室机器人研究展示网站。总览展示 Perception / Memory / Navigation / Action Control 四个模块、系统数据流、八篇论文、指导教师 Sihong Xie 及三位模块负责人，每个模块均含详情页。支持中英文切换、论文筛选及视频弹窗，适配桌面与手机。
 
 在线访问：<https://cyandyue.github.io/ExRAIL_Demo/>
 
@@ -23,6 +23,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 | --- | --- |
 | `system` | 系统概述、模块间数据流与行动反馈 |
 | `people` | 姓名、头像、个人主页、研究介绍 |
+| `researchGroups` | 论文筛选和分类标签：感知与记忆合并，导航与动作控制各自成组 |
 | `media` | 首页与详情页的视频、封面 |
 | `videoGroups` | Navigation 视频分组及各组录像列表 |
 | `papers` | 论文题目、arXiv、介绍、输入输出及模块归属 |
@@ -94,3 +95,5 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 正文通常为 16px，辅助文字至少 14px，并使用更深的文字颜色；手机端保持字号，通过换行和单列布局适配。系统卡片与连线随内容高度自动调整。
 
 总览页与模块详情页共用 `paperRow()` 展示论文：缩略图、标题、简介、作者及 arXiv 信息，并附实际可用的代码或项目链接。论文区域统一采用紧凑列表。
+
+首页首屏保留“探索整体系统”入口。论文区的 Perception & Memory 使用同一个筛选项，跨两个模块的论文只显示一个分类标签。团队先展示实验室负责人 Sihong Xie（Associate Professor），再展示三位模块负责人；桌面四列、平板两列、手机单列。

@@ -12,7 +12,13 @@ window.EXRAIL = {
     },
     feedback: { en: 'Action outcomes become new observations, informing scene memory and the next decision.', zh: '行动结果形成新的观测，为场景记忆更新与下一步决策提供信息。' }
   },
+  researchGroups: [
+    { id: 'perception-memory', label: { en: 'Perception & Memory', zh: '感知与记忆' }, modules: ['perception', 'memory'] },
+    { id: 'navigation', label: { en: 'Navigation', zh: '导航' }, modules: ['navigation'] },
+    { id: 'control', label: { en: 'Action Control', zh: '动作控制' }, modules: ['control'] }
+  ],
   people: {
+    sihong: { name: 'Sihong Xie', chineseName: '谢思泓', image: './assets/people/sihong-xie.jpg', url: 'https://sihongxie.github.io/', role: { en: 'Lab Director', zh: '实验室负责人' }, affiliation: { en: 'Associate Professor · HKUST(GZ)', zh: '副教授 · 香港科技大学（广州）' }, bio: { en: 'Leading ExRAIL research in trustworthy AI, safe reinforcement learning, and embodied intelligence.', zh: '带领 ExRAIL 开展可信人工智能、安全强化学习与具身智能研究。' } },
     yue: { name: 'Yue Chang', chineseName: '常越', image: './assets/people/yue-chang.jpg', url: 'https://cyandyue.github.io/HomePage/', role: { en: 'Perception & Memory', zh: '感知与记忆' }, bio: { en: 'Building reliable scene representations and task-driven memory for embodied agents.', zh: '研究可靠的三维场景表示与任务驱动的具身智能记忆。' } },
     rufeng: { name: 'Rufeng Chen', image: './assets/people/rufeng-chen.jpg', url: 'https://chenrf1121.github.io/', role: { en: 'Navigation', zh: '导航' }, bio: { en: 'Enabling embodied agents to navigate with semantic understanding and uncertainty-aware decisions.', zh: '研究结合语义理解与不确定性决策的具身智能导航。' } },
     zhaofan: { name: 'Zhaofan Zhang', image: './assets/people/zhaofan-zhang.jpg', url: 'https://zhangzhaofan.github.io/', role: { en: 'Action Control', zh: '动作控制' }, bio: { en: 'Studying distributional reinforcement learning, uncertainty-robust navigation, and risk-sensitive policies.', zh: '研究分布强化学习、不确定性鲁棒导航与风险敏感策略。' } }

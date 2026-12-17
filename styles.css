@@ -157,12 +157,13 @@ body{font-size:16px;line-height:1.8}
 .detail-control .detail-visual .media-preview{aspect-ratio:16/9;background:white}
 .detail-control .detail-visual video{object-fit:contain}
 .method-grid.four-methods{grid-template-columns:repeat(2,minmax(0,1fr))}
-.team-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.team-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .person-card{display:flex;flex-direction:column;gap:0;min-width:0}
 .person-card>img{width:112px;height:112px;object-fit:cover;object-position:center;border-radius:50%}
 .person-card>div{display:flex;flex-direction:column;flex:1;padding:22px 0 0}
 .person-card h3{font-size:25px}
 .person-card p{max-width:none}
 .person-card .text-link{margin-top:auto;padding-top:18px}
+@media(max-width:1100px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.system-flow{grid-template-columns:1fr;gap:28px}.system-flow>li>a{padding:20px 24px}.system-flow p{margin-top:9px}.pipeline-arrow{top:auto;bottom:-28px;right:calc(50% - 12px);transform:rotate(90deg)}.person-card{padding:20px}.person-card>img{width:96px;height:96px}.person-card h3{font-size:22px}}
 @media(max-width:650px){.system-pipeline{margin-top:34px;padding-top:30px}.system-pipeline h2{font-size:29px}.system-flow h3{font-size:21px}.system-feedback{align-items:flex-start}.system-feedback>svg{margin-top:3px}.method-grid.four-methods{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr}.person-card>img{width:112px;height:112px}.person-card h3{font-size:25px}.detail-heading h1{flex-wrap:wrap;row-gap:8px}.detail-chinese-name{padding-top:0}}

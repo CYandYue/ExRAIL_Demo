@@ -15,4 +15,7 @@ Avoid unnecessary secondary labels and descriptions. Let the layout do the expla
 - Perception focuses on the sensing pipeline and hardware; omit its paper section. Navigation hosts the PSG-Nav video gallery.
 - Use the same compact paper rows on the overview and module pages: thumbnail, linked title, short summary, author/arXiv metadata, and available code/project links. Preserve readable type; do not restore large paper feature cards.
 - Paper rows must support IEEE Xplore links and publication metadata as well as arXiv. Include only real, verified code and project links.
+- Combine Perception and Memory into one research filter and one paper category label. Keep the system's four module cards distinct.
+- The hero has one Explore the system action. Demo videos remain on their module cards and detail pages.
+- Show Sihong Xie first in the team, followed by the three module leads; use his verified Associate Professor affiliation. Keep four equal team cards on desktops, two columns on tablets, and one on phones.
 - All animated connections run from the module toward System, including Navigation and Action Control.

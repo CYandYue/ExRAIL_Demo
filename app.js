@@ -23,6 +23,7 @@
   const url = paper => paper.url ?? `https://arxiv.org/abs/${paper.arxiv}`;
   const extLink = (href, label, cls = '') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}${external}</a>`;
   const person = id => D.people[id];
+  const paperMatches = (paper, filter) => filter === 'all' || D.researchGroups.some(group => group.id === filter && group.modules.some(id => paper.modules.includes(id)));
   const mediaTitle = id => {
     const media = D.media[id];
     const moduleId = media.module ?? id.replace('Detail', '');
@@ -104,6 +105,7 @@
     update();
   }
   function paperRow(p) {
+    const groups = D.researchGroups.filter(group => group.modules.some(id => p.modules.includes(id)));
     const resources = [
       p.code ? extLink(p.code, copy('Code', '代码')) : '',
       p.project ? extLink(p.project, copy('Project page', '项目主页')) : '',
@@ -112,7 +114,7 @@
     return `<article class="paper-row" data-paper="${p.id}">
       <a class="paper-image" href="${url(p)}" target="_blank" rel="noopener noreferrer" aria-label="${p.title}"><img src="${p.image}" alt="${p.name} ${copy('paper figure', '论文插图')}" width="240" height="150" loading="lazy"></a>
       <div class="paper-info">
-        <div class="paper-meta"><span class="mono">${p.year ?? 2026}</span>${p.venue ? `<span class="paper-venue">${p.venue}</span>` : ''}${p.modules.map(id => `<span class="paper-category">${moduleName(id)}</span>`).join('')}</div>
+        <div class="paper-meta"><span class="mono">${p.year ?? 2026}</span>${p.venue ? `<span class="paper-venue">${p.venue}</span>` : ''}${groups.map(group => `<span class="paper-category">${t(group.label)}</span>`).join('')}</div>
         <h3>${extLink(url(p), p.title)}</h3><p>${t(p.summary)}</p>
         <div class="paper-footer"><div class="paper-author">${person(p.lead).name} et al. <span>·</span> ${p.reference ?? `arXiv:${p.arxiv}`}</div>${resources ? `<div class="paper-resources">${resources}</div>` : ''}</div>
       </div>
@@ -120,13 +122,13 @@
     </article>`;
   }
   function research() {
-    return `<section class="research-section section-space" id="research"><div class="container"><div class="section-heading"><div><h2>${copy('Research, brought together.', '让研究彼此连接。')}</h2></div></div><div class="research-toolbar"><div class="filter-group" role="group" aria-label="${copy('Filter publications', '筛选论文')}">${['all', ...Object.keys(D.modules)].map(id => `<button class="filter-button ${activeFilter === id ? 'active' : ''}" type="button" data-filter="${id}" aria-pressed="${activeFilter === id}">${id === 'all' ? copy('All research', '全部研究') : moduleName(id)}</button>`).join('')}</div><span class="research-count sr-only" aria-live="polite"></span></div><div id="paper-list">${D.papers.filter(p => activeFilter === 'all' || p.modules.includes(activeFilter)).map(paperRow).join('')}</div></div></section>`;
+    return `<section class="research-section section-space" id="research"><div class="container"><div class="section-heading"><div><h2>${copy('Research, brought together.', '让研究彼此连接。')}</h2></div></div><div class="research-toolbar"><div class="filter-group" role="group" aria-label="${copy('Filter publications', '筛选论文')}">${[{ id: 'all', label: { en: 'All research', zh: '全部研究' } }, ...D.researchGroups].map(group => `<button class="filter-button ${activeFilter === group.id ? 'active' : ''}" type="button" data-filter="${group.id}" aria-pressed="${activeFilter === group.id}">${t(group.label)}</button>`).join('')}</div><span class="research-count sr-only" aria-live="polite"></span></div><div id="paper-list">${D.papers.filter(p => paperMatches(p, activeFilter)).map(paperRow).join('')}</div></div></section>`;
   }
   function team() {
-    return `<section class="team-section section-space" id="team"><div class="container"><div class="section-heading"><div><h2>${copy('Built by curious minds.', '由好奇心驱动。')}</h2></div>${extLink(D.lab.peopleUrl, copy('Meet the whole lab', '认识实验室团队'), 'text-link')}</div><div class="team-grid">${Object.values(D.people).map(p => `<a class="person-card" href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" alt="${p.name}" width="190" height="210" loading="lazy"><div><span class="eyebrow">${t(p.role)}</span><h3>${p.name} ${external}</h3><span class="person-affiliation">PhD Student · HKUST(GZ)</span><p>${t(p.bio)}</p><span class="text-link">${copy('Personal website', '个人主页')} ${arrow}</span></div></a>`).join('')}</div></div></section>`;
+    return `<section class="team-section section-space" id="team"><div class="container"><div class="section-heading"><div><h2>${copy('Built by curious minds.', '由好奇心驱动。')}</h2></div>${extLink(D.lab.peopleUrl, copy('Meet the whole lab', '认识实验室团队'), 'text-link')}</div><div class="team-grid">${Object.values(D.people).map(p => `<a class="person-card" href="${p.url}" target="_blank" rel="noopener noreferrer"><img src="${p.image}" alt="${p.name}" width="190" height="210" loading="lazy"><div><span class="eyebrow">${t(p.role)}</span><h3>${p.name} ${external}</h3><span class="person-affiliation">${p.affiliation ? t(p.affiliation) : copy('PhD Student · HKUST(GZ)', '博士研究生 · 香港科技大学（广州）')}</span><p>${t(p.bio)}</p><span class="text-link">${copy('Personal website', '个人主页')} ${arrow}</span></div></a>`).join('')}</div></div></section>`;
   }
   function home() {
-    return `<main id="main"><section class="hero container"><div class="hero-copy"><h1 tabindex="-1">${copy('See. Remember.<br><span>Find a way.</span>', '感知世界。<br>记住所需。<br><span>找到方向。</span>')}</h1><p class="hero-description">${copy('Connecting perception, memory, navigation, and action control.<br>Turning our robotics research into a shared system<br class="desktop-break"> for understanding and acting in the real world.', '连接感知、记忆、导航与动作控制，将我们的机器人研究汇集为一个理解真实世界、在真实世界中行动的系统。')}</p><div class="hero-actions"><a class="button button-primary" href="#system">${copy('Explore the system', '探索整体系统')}${arrow}</a><button class="button button-text" type="button" data-media="perception">${play}${copy('Watch perception demo', '观看感知演示')}</button></div></div><div class="hero-visual"><img class="scene-art" src="./assets/scene.svg" alt="${copy('Conceptual 3D scene: connected objects, sensor observations and a navigation path', '三维场景概念示意：相互连接的对象、传感观测与导航路径')}" width="700" height="570"></div></section>
+    return `<main id="main"><section class="hero container"><div class="hero-copy"><h1 tabindex="-1">${copy('See. Remember.<br><span>Find a way.</span>', '感知世界。<br>记住所需。<br><span>找到方向。</span>')}</h1><p class="hero-description">${copy('Connecting perception, memory, navigation, and action control.<br>Turning our robotics research into a shared system<br class="desktop-break"> for understanding and acting in the real world.', '连接感知、记忆、导航与动作控制，将我们的机器人研究汇集为一个理解真实世界、在真实世界中行动的系统。')}</p><div class="hero-actions"><a class="button button-primary" href="#system">${copy('Explore the system', '探索整体系统')}${arrow}</a></div></div><div class="hero-visual"><img class="scene-art" src="./assets/scene.svg" alt="${copy('Conceptual 3D scene: connected objects, sensor observations and a navigation path', '三维场景概念示意：相互连接的对象、传感观测与导航路径')}" width="700" height="570"></div></section>
       <section class="system-section section-space" id="system"><div class="container"><div class="section-heading"><div><h2>${copy('The whole is connected.', '让每个模块协同思考。')}</h2></div></div><div class="system-map">${systemConnections()}${moduleCard('perception')}${moduleCard('memory')}${systemHub()}${moduleCard('navigation')}${moduleCard('control')}</div>${systemPipeline()}</div></section>${research()}${team()}<section class="closing-section"><div class="container"><h2>${copy('Understanding the world.<br>One connection at a time.', '理解世界，<br>从每一次连接开始。')}</h2>${extLink(D.lab.url, copy('Discover ExRAIL Lab', '了解 ExRAIL 实验室'), 'button button-dark')}</div><span class="closing-watermark" aria-hidden="true">ExRAIL</span></section></main>`;
   }
   function flow(m) {
@@ -263,7 +265,7 @@
     if (filter) {
       activeFilter = filter.dataset.filter;
       document.querySelectorAll('[data-filter]').forEach(button => { button.classList.toggle('active', button === filter); button.setAttribute('aria-pressed', String(button === filter)); });
-      document.querySelector('#paper-list').innerHTML = D.papers.filter(p => activeFilter === 'all' || p.modules.includes(activeFilter)).map(paperRow).join('');
+      document.querySelector('#paper-list').innerHTML = D.papers.filter(p => paperMatches(p, activeFilter)).map(paperRow).join('');
       updateCount();
     }
     if (event.target.closest('#site-nav a')) {
